@@ -1,0 +1,5 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<div class="intro"><p class="eyebrow">ІСТОРІЇ ТА ДУМКИ</p><h1>Останні публікації</h1><p>Місце для нових ідей та цікавих історій.</p></div>
+{% for post in posts %}{% include 'blog/_post_card.html' %}{% empty %}<p class="card">Публікацій поки немає. Додайте автора та перший пост в адмін-панелі.</p>{% endfor %}
+{% endblock %}

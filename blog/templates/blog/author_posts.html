@@ -1,0 +1,8 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ author.name }} · Блог{% endblock %}
+{% block content %}
+<a href="{% url 'blog:post_list' %}">← Усі пости</a>
+<div class="intro"><p class="eyebrow">АВТОР</p><h1>{{ author.name }}</h1>{{ author.bio|linebreaks }}</div>
+<h2>Публікації автора</h2>
+{% for post in posts %}{% include 'blog/_post_card.html' %}{% empty %}<p class="card">Цей автор ще не має публікацій.</p>{% endfor %}
+{% endblock %}

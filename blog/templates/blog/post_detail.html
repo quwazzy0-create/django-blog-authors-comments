@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ post.title }} · Блог{% endblock %}
+{% block content %}
+<a href="{% url 'blog:post_list' %}">← Усі пости</a>
+<article class="card detail">
+    <div class="meta">{{ post.published_date|date:"d.m.Y H:i" }}</div>
+    <h1>{{ post.title }}</h1>
+    <a class="author" href="{% url 'blog:author_posts' post.author_id %}">{{ post.author.name }}</a>
+    <div class="prose">{{ post.content|linebreaks }}</div>
+</article>
+<section aria-labelledby="comments-title"><h2 id="comments-title">Коментарі</h2>
+{% for comment in post.comments.all %}
+    <article class="card"><strong>{{ comment.name }}</strong><div class="meta">{{ comment.created_at|date:"d.m.Y H:i" }}</div>{{ comment.text|linebreaks }}</article>
+{% empty %}<p class="card">Коментарів поки немає.</p>{% endfor %}
+</section>
+{% endblock %}

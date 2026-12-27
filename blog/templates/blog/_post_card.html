@@ -1,0 +1,6 @@
+<article class="card">
+    <div class="meta">{{ post.published_date|date:"d.m.Y H:i" }}{% if post.published_recently %} <span class="badge">Новий</span>{% endif %}</div>
+    <h2><a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a></h2>
+    <p>{{ post.content|truncatewords:40 }}</p>
+    <a class="author" href="{% url 'blog:author_posts' post.author_id %}">{{ post.author.name }}</a>
+</article>
